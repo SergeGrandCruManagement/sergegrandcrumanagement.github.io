@@ -1,2 +1,7 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.restaurantmaritime.be/sitemap.xml
+Sitemap: https://www.restaurantmaritime.be/en/sitemap.xml
+Sitemap: https://www.restaurantmaritime.be/fr/sitemap.xml
+Sitemap: https://www.restaurantmaritime.be/de/sitemap.xml
