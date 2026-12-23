@@ -1708,34 +1708,11 @@
   border: 0;
 }
 </style>
+<!-- 24 dec 2026 - cadeaubonwinkel opent in een eigen tabblad: in het ingebouwde venster werkte het winkelmandje niet op gsm. -->
+<style>#m1631 a.zc-open-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none !important}</style>
 <section class="zc-section">
-<button class="zc-open-btn" onclick="openVoucher()">
-    Gutschein kaufen
-  </button>
-<div class="zc-wrapper" id="zc-wrapper">
-<div class="zc-close-row">
-<button class="zc-close-btn" onclick="closeVoucher()">
-        Schließen
-      </button>
-</div>
-<div class="zc-frame">
-<!-- iframe laadt meteen maar is verborgen -->
-<iframe allow="payment" loading="eager" src="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_4b076366-5f26-4613-ab25-13fe0d705594&amp;language=de&amp;primary-color=e88787" title="Gutscheine"></iframe>
-</div>
-</div>
+<a class="zc-open-btn" href="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_4b076366-5f26-4613-ab25-13fe0d705594&amp;language=de&amp;primary-color=e88787" rel="noopener" target="_blank">Gutschein kaufen</a>
 </section>
-<script>
-function openVoucher() {
-  const wrapper = document.getElementById("zc-wrapper");
-  wrapper.classList.add("visible");
-  wrapper.scrollIntoView({ behavior: "smooth" });
-}
-
-function closeVoucher() {
-  const wrapper = document.getElementById("zc-wrapper");
-  wrapper.classList.remove("visible");
-}
-</script>
 </div>
 </div>
 </div>
