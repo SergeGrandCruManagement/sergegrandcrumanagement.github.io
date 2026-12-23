@@ -1,0 +1,28 @@
+/* Restaurant Maritime - aanvullingen voor de statische site */
+
+/* Inter lokaal (geen Google Fonts nodig, beter voor privacy) */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100;font-display:swap;src:url(/fonts/inter-latin-100-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:200;font-display:swap;src:url(/fonts/inter-latin-200-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/inter-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format('woff2')}
+
+/* fotoschuiver: zachte overgang */
+.module-container .module.ModuleGallery .slider-wrapper .slider-container .slider-item{display:block;opacity:0;transition:opacity 1s ease}
+.module-container .module.ModuleGallery .slider-wrapper .slider-container .slider-item.active-slide{opacity:1}
+
+/* taalkiezer open via tik */
+.ModuleLanguageSwitcher .languages.open ul{display:block;opacity:1;visibility:visible;pointer-events:auto}
+
+/* foto vergroten */
+.mr-lightbox{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center}
+.mr-lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.mr-lightbox button{position:absolute;background:none;border:0;color:#fff;font:300 44px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:12px 18px;opacity:.85}
+.mr-lightbox button:hover{opacity:1}
+.mr-lb-close{top:8px;right:8px}
+.mr-lb-prev{left:4px;top:50%;transform:translateY(-50%)}
+.mr-lb-next{right:4px;top:50%;transform:translateY(-50%)}
+
+/* contactformulier: verplicht veld niet ingevuld */
+form .mr-invalid{outline:2px solid #DBB445 !important;outline-offset:1px}
