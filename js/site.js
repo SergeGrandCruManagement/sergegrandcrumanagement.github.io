@@ -110,7 +110,7 @@
     var cols = $all('main .uc-row.first > .row-container > .row > .column', layout);
     // pagina's zonder 'eerste rij' (menu, specialiteiten, wijnkaart): op mobiel zakt de hele inhoud
     var mainEl = d.querySelector('main');
-    if (!cols.length && mainEl) mainEl.style.paddingTop = d.documentElement.classList.contains('mobile') ? h + 'px' : '';
+    if (!cols.length && mainEl) mainEl.style.paddingTop = (d.documentElement.classList.contains('mobile') || mainEl.classList.contains('mr-onder-kop')) ? h + 'px' : '';
     cols.forEach(function (c) {
       var mob = d.documentElement.classList.contains('mobile');
       if (!c.hasAttribute('data-ostyle')) c.setAttribute('data-ostyle', c.getAttribute('style') || '');

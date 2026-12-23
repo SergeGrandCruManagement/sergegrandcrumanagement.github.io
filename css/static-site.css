@@ -29,3 +29,6 @@ form .mr-invalid{outline:2px solid #DBB445 !important;outline-offset:1px}
 
 /* mobiel: ankers niet onder de vaste kopbalk laten vallen */
 @media (max-width:991px){html{scroll-padding-top:130px}}
+
+/* juridische pagina's: lucht tussen kopbalk en titel */
+.mr-onder-kop h1{padding-top:24px}
