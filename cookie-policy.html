@@ -112,6 +112,7 @@
   }));
 
   function laadTag(){
+    if(!/(^|\.)restaurantmaritime\.be$/.test(location.hostname)){return;} /* testversie: niet meten */
     if(window.__ccTagGeladen){return;} window.__ccTagGeladen=true;
     var s=document.createElement('script'); s.async=true;
     s.src='https://www.googletagmanager.com/gtag/js?id='+META_ID;
@@ -132,10 +133,12 @@
   var p=location.pathname, pre='';
   if(p==='/en'||p.indexOf('/en/')===0){pre='/en';}
   else if(p==='/fr'||p.indexOf('/fr/')===0){pre='/fr';}
+  else if(p==='/de'||p.indexOf('/de/')===0){pre='/de';}
   var T={
     '':{t:'Wij gebruiken cookies om te meten hoe onze website gebruikt wordt. Zonder uw toestemming plaatsen wij die niet.',l:'Cookiebeleid',no:'Weigeren',ok:'Aanvaarden',link:'Cookies'},
     '/en':{t:'We use cookies to measure how our website is used. We do not place them without your consent.',l:'Cookie policy',no:'Decline',ok:'Accept',link:'Cookies'},
-    '/fr':{t:"Nous utilisons des cookies pour mesurer l'utilisation de notre site. Nous ne les deposons pas sans votre accord.",l:'Politique de cookies',no:'Refuser',ok:'Accepter',link:'Cookies'}
+    '/fr':{t:"Nous utilisons des cookies pour mesurer l'utilisation de notre site. Nous ne les deposons pas sans votre accord.",l:'Politique de cookies',no:'Refuser',ok:'Accepter',link:'Cookies'},
+    '/de':{t:'Wir verwenden Cookies, um zu messen, wie unsere Website genutzt wird. Ohne Ihre Zustimmung setzen wir diese nicht.',l:'Cookie-Richtlinie',no:'Ablehnen',ok:'Akzeptieren',link:'Cookies'}
   }[pre];
 
   function css(){
@@ -258,7 +261,7 @@
 <!-- 24 sep 2026 - inzoomen weer toelaten. Ucraft zet zelf user-scalable=0 en maximum-scale=5 in de viewport-meta; dat blokkeert vergroten met twee vingers. Hieronder wordt die meta herschreven naar enkel width en initial-scale. -->
 <script>(function(){var m=document.querySelector('meta[name="viewport"]');if(m){m.setAttribute("content","width=device-width, initial-scale=1.0");}})();</script>
 <!-- 24 sep 2026 - de navigatiebalk bovenaan toonde alleen het woord HOME, in een lettertype dat nergens anders voorkomt. De rij bevat enkel die navigatiemodule en een scheidingslijn; de echte navigatie zit in het hamburgermenu. Weghalen kan door deze regel te schrappen. -->
-<style>.uc-row.header-row-fix{display:none !important;}</style>
+<style>.uc-row.header-row-fix[data-id="534"]{display:none !important;}</style>
 <!-- 25 sep 2026 - mobiele kopregel. De twee badges (Gault&Millau en Fine Dining) stonden op 44 en 47 px hoog tegenover een logo van 35, en het Fine Dining-logo raakte het hamburgermenu. Hieronder op 32 px hoogte gebracht: 42 px lucht erbij en de drie merktekens op één lijn. Het logo (ModuleLogo) en de taalvlag blijven ongemoeid. -->
 <style>
 @media (max-width:768px){

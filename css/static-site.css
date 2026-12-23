@@ -26,3 +26,6 @@
 
 /* contactformulier: verplicht veld niet ingevuld */
 form .mr-invalid{outline:2px solid #DBB445 !important;outline-offset:1px}
+
+/* mobiel: ankers niet onder de vaste kopbalk laten vallen */
+@media (max-width:991px){html{scroll-padding-top:130px}}

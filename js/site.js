@@ -103,9 +103,15 @@
     var hdr = $all('header.header-rows', layout).filter(visible)[0];
     var h = 0;
     if (hdr) $all('.header-row-wrapper', hdr).forEach(function (w) {
-      if (visible(w) && !w.querySelector('.header-row-fix.fixed')) h += w.offsetHeight;
+      if (!visible(w)) return;
+      var fx = w.querySelector('.header-row-fix.fixed');   // vastgezette rij telt mee, anders verspringt de pagina
+      h += fx ? Math.max(w.offsetHeight, fx.offsetHeight) : w.offsetHeight;
     });
-    $all('main .uc-row.first > .row-container > .row > .column', layout).forEach(function (c) {
+    var cols = $all('main .uc-row.first > .row-container > .row > .column', layout);
+    // pagina's zonder 'eerste rij' (menu, specialiteiten, wijnkaart): op mobiel zakt de hele inhoud
+    var mainEl = d.querySelector('main');
+    if (!cols.length && mainEl) mainEl.style.paddingTop = d.documentElement.classList.contains('mobile') ? h + 'px' : '';
+    cols.forEach(function (c) {
       var mob = d.documentElement.classList.contains('mobile');
       if (!c.hasAttribute('data-ostyle')) c.setAttribute('data-ostyle', c.getAttribute('style') || '');
       var base = c.hasAttribute('data-ms') ? c.getAttribute(mob ? 'data-ms' : 'data-ds') : c.getAttribute('data-ostyle');
