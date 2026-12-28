@@ -146,3 +146,45 @@ form .mr-invalid{outline:2px solid #8C6B3A !important;outline-offset:1px}
 /* mobiel: ankers niet onder de vaste kopbalk laten vallen */
 @media (max-width:991px){html{scroll-padding-top:130px}}
 
+
+/* menubalk: acht items op een regel, lettergrootte per taal */
+@media (min-width:992px){#m407 .module{max-width:100% !important}#m407 .uc-content p{white-space:nowrap}
+html #m407 .uc-content,html #m407 .uc-content *{font-size:13.5px !important}
+html[lang^="en"] #m407 .uc-content,html[lang^="en"] #m407 .uc-content *{font-size:14px !important}
+html[lang^="fr"] #m407 .uc-content,html[lang^="fr"] #m407 .uc-content *{font-size:13px !important}
+html[lang="de"] #m407 .uc-content,html[lang="de"] #m407 .uc-content *{font-size:12px !important}}
+@media (min-width:1280px){html #m407 .uc-content,html #m407 .uc-content *{font-size:17px !important}
+html[lang^="en"] #m407 .uc-content,html[lang^="en"] #m407 .uc-content *{font-size:18px !important}
+html[lang^="fr"] #m407 .uc-content,html[lang^="fr"] #m407 .uc-content *{font-size:16px !important}
+html[lang="de"] #m407 .uc-content,html[lang="de"] #m407 .uc-content *{font-size:15px !important}}
+/* gsm-menu open: cookiemelding niet over de menu-items */
+body.avp-open #cc-bar{display:none !important}
+
+/* ==== Huiskleur bordeaux (uit het logo). Dit blok weghalen = vorige kleuren terug ==== */
+:root{--bordeaux:#600b20;--bordeaux-licht:#850b22;--goud:#d9bc8a}
+/* koppen en links op lichte achtergrond (rijen 153, 155 en 159 hebben een donkere foto) */
+main .uc-row:not([data-id="153"]):not([data-id="155"]):not([data-id="159"]) :is(h1,h2,h3):not(.wk-h3):not(.avp-wl h3),main .uc-row:not([data-id="153"]):not([data-id="155"]):not([data-id="159"]) .uc-content :is(h1,h2,h3):not(.avp-wl h3) span{color:var(--bordeaux) !important}
+.wk .wk-h2{border-bottom-color:var(--bordeaux)}
+main .wk .wk-h3,main .avp-wl .stat b{color:var(--bordeaux)}
+main .uc-row:not([data-id="153"]):not([data-id="155"]):not([data-id="159"]) .uc-content a:not(.btn):not(.avp-sigknop):not(.knop):not(.cta a):not(.wk a),main .uc-row:not([data-id="153"]):not([data-id="155"]):not([data-id="159"]) .uc-content a:not(.btn):not(.avp-sigknop):not(.knop):not(.cta a):not(.wk a) *{color:var(--bordeaux-licht) !important}
+main .avp-team .more a,main .avp-sig .meer{border-bottom-color:var(--bordeaux-licht)}
+.wk-nav a:hover,.wk-sub a:hover,.wk-top a:hover{color:var(--bordeaux-licht) !important;border-bottom-color:var(--bordeaux-licht)}
+#m407 a:hover,#m407 a:hover *{color:var(--bordeaux) !important}
+.avp-panel a{color:var(--bordeaux) !important}
+/* knoppen */
+main a.btn:not([class*="reserv"]){--button-background-color:var(--bordeaux);--button-border-color:var(--bordeaux)}
+main a.btn:hover{--button-background-color:var(--bordeaux-licht);--button-border-color:var(--bordeaux-licht);--button-color:#fff}
+main .avp-team .cta a,main .avp-wl .cta a{background:var(--bordeaux);border-color:var(--bordeaux)}
+main .avp-team .cta a:hover,main .avp-wl .cta a:hover{background:#fff;color:var(--bordeaux)}
+main .avp-sig .knop{border-color:var(--bordeaux);color:var(--bordeaux)}
+#m449 .avp-sigknop,.avp-sigknop{color:var(--bordeaux) !important;border-color:var(--bordeaux) !important}
+#m449 .avp-sigknop:hover,.avp-sigknop:hover{background-color:var(--bordeaux) !important;color:#fff !important}
+#avp-belknop{background:var(--bordeaux);color:#fff;border-color:rgba(217,188,138,.6)}
+/* voet */
+.uc-row[data-id="137"],.uc-row[data-id="210"]{background:var(--bordeaux) !important}
+.uc-row[data-id="137"] .column,.uc-row[data-id="210"] .column{background:transparent !important}
+body .uc-row[data-id="137"] .avp-contact h3{color:var(--goud)}
+main #m590 h4,main .uc-content h4:not(.wk-h4){color:var(--bordeaux)}
+main .avp-sig .knop:hover{background:var(--bordeaux);color:#fff}
+main .avp-team .more a,main .avp-sig .meer{color:var(--bordeaux-licht)}
+.uc-row[data-id="210"] p{color:#fff}

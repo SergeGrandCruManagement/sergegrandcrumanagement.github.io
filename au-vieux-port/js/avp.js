@@ -83,10 +83,10 @@
     var lang = (document.documentElement.lang || "nl").slice(0,2).toLowerCase()
     var base = (document.documentElement.getAttribute("data-root") || "") + (lang === "nl" ? "" : lang + "/")
     var tab = {
-      nl: [["Over ons", base+"#m311"],["Menu", base+"#m315"],["Wijnkaart", base+"wijnkaart"],["Praktisch", base+"praktisch"],["Reserveren", "#zc-action-open"],["Foto's", base+"#m442"],["Cadeaubon", base+"#m488"]],
-      en: [["About us", base+"#m311"],["Menu", base+"#m315"],["Wine list", base+"wijnkaart"],["Practical", base+"practical"],["Book", "#zc-action-open"],["Gallery", base+"#m442"],["Gift voucher", base+"#m488"]],
-      fr: [["\u00c0 propos", base+"#m311"],["La carte", base+"#m315"],["Carte des vins", base+"carte-des-vins"],["Pratique", base+"pratique"],["R\u00e9server", "#zc-action-open"],["Photos", base+"#m442"],["Bon cadeau", base+"#m488"]],
-      de: [["\u00dcber uns", base+"#m311"],["Men\u00fc", base+"#m315"],["Weinkarte", base+"weinkarte"],["Praktisches", base+"praktisches"],["Reservieren", "#zc-action-open"],["Fotos", base+"#m442"],["Gutschein", base+"#m488"]]
+      nl: [["Over ons", base+"#m311"],["Menu", base+"#m315"],["Wijnkaart", base+"wijnkaart"],["Praktisch", base+"praktisch"],["Reserveren", "#zc-action-open"],["Foto's", base+"#m442"],["Cadeaubon", base+"#m488"],["Contact", base+"contact"]],
+      en: [["About us", base+"#m311"],["Menu", base+"#m315"],["Wine list", base+"wijnkaart"],["Practical", base+"practical"],["Book", "#zc-action-open"],["Gallery", base+"#m442"],["Gift voucher", base+"#m488"],["Contact", base+"contact"]],
+      fr: [["\u00c0 propos", base+"#m311"],["La carte", base+"#m315"],["Carte des vins", base+"carte-des-vins"],["Pratique", base+"pratique"],["R\u00e9server", "#zc-action-open"],["Photos", base+"#m442"],["Bon cadeau", base+"#m488"],["Contact", base+"contact"]],
+      de: [["\u00dcber uns", base+"#m311"],["Men\u00fc", base+"#m315"],["Weinkarte", base+"weinkarte"],["Praktisches", base+"praktisches"],["Reservieren", "#zc-action-open"],["Fotos", base+"#m442"],["Gutschein", base+"#m488"],["Kontakt", base+"kontakt"]]
     }
     var rows = tab[lang] || tab.nl
     var out = []
