@@ -1251,62 +1251,6 @@
 <!-- Scripts -->
 <!-- Inline Scripts -->
 
-<!-- mr-wildpopup-24okt -->
-<style>
-.mr-wpop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:24px;opacity:0;transition:opacity .35s ease}
-.mr-wpop.aan{opacity:1}
-.mr-wpop-kaart{position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(12px);transition:transform .35s ease}
-.mr-wpop.aan .mr-wpop-kaart{transform:none}
-.mr-wpop-kaart img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 50%;flex:0 1 auto;min-height:0}
-.mr-wpop-tekst{flex:0 0 auto;padding:26px 30px 30px;text-align:center}
-.mr-wpop-lijn{width:46px;height:2px;background:#A10000;margin:0 auto 18px}
-.mr-wpop-tekst p{margin:0;font-family:"AmasisMTW1G Custom","AmasisMTW1G-Bold Custom",Georgia,serif;font-weight:700;font-size:26px;line-height:1.28;color:#000}
-.mr-wpop-sluit{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:38px;cursor:pointer;padding:0;font-family:Inter,sans-serif}
-.mr-wpop-sluit:hover{background:rgba(0,0,0,.85)}
-.mr-wpop-sluit:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:600px){
-.mr-wpop{padding:20px 20px 78px}
-.mr-wpop-kaart{max-width:none;max-height:calc(100vh - 98px);max-height:calc(100dvh - 98px)}
-.mr-wpop-tekst{padding:22px 20px 24px}
-.mr-wpop-tekst p{font-size:22px}
-}
-@media(prefers-reduced-motion:reduce){.mr-wpop,.mr-wpop-kaart{transition:none}}
-</style>
-<script>
-(function(){
-var mrWildEinde=new Date("2026-12-31T00:00:00+01:00"); if(new Date()>=mrWildEinde) return; /* 25 okt 2026: pop-up verdwijnt automatisch vanaf 31 december 2026 */
-var T={nl:"Vanaf maandag 19 oktober zijn de wildsuggesties er!",en:"From Monday 19 October, the game suggestions are here!",fr:"À partir du lundi 19 octobre, les suggestions de gibier sont là !",de:"Ab Montag, 19. Oktober gibt es die Wildgerichte!"};
-var S={nl:"Sluiten",en:"Close",fr:"Fermer",de:"Schließen"};
-var A={nl:"De maître werkt het wild af aan de versnijtafel, met koperen rechaud en gebraad",en:"The maître finishing the game at the carving table, with a copper rechaud and the roast",fr:"Le maître d'hôtel finit le gibier à la table de découpe, avec un réchaud en cuivre et le rôti",de:"Der Maître vollendet das Wild am Tranchiertisch, mit kupfernem Rechaud und Braten"};
-var FOTO="/img/maritime-wild-popup-1400-17928716927515.jpg";
-function taal(){var l=(document.documentElement.getAttribute("lang")||"nl").toLowerCase().slice(0,2);return T[l]?l:"nl"}
-function gezien(){try{return sessionStorage.getItem("mrWild24")==="1"}catch(e){return false}}
-function zet(){try{sessionStorage.setItem("mrWild24","1")}catch(e){}}
-function toon(){
-if(gezien()||document.querySelector(".mr-wpop"))return;zet();
-var l=taal();
-var o=document.createElement("div");o.className="mr-wpop";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",T[l]);
-var k=document.createElement("div");k.className="mr-wpop-kaart";
-var b=document.createElement("button");b.className="mr-wpop-sluit";b.type="button";b.setAttribute("aria-label",S[l]);b.innerHTML="&times;";
-var i=document.createElement("img");i.src=FOTO;i.alt=A[l];
-var t=document.createElement("div");t.className="mr-wpop-tekst";
-var ln=document.createElement("div");ln.className="mr-wpop-lijn";
-var p=document.createElement("p");p.textContent=T[l];
-t.appendChild(ln);t.appendChild(p);
-k.appendChild(b);k.appendChild(i);k.appendChild(t);o.appendChild(k);document.body.appendChild(o);
-requestAnimationFrame(function(){o.classList.add("aan")});
-try{b.focus({preventScroll:true})}catch(e){}
-function esc(e){if(e.key==="Escape")weg()}
-function weg(){o.classList.remove("aan");document.removeEventListener("keydown",esc);setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},350)}
-b.addEventListener("click",weg);
-o.addEventListener("click",function(e){if(e.target===o)weg()});
-document.addEventListener("keydown",esc);
-}
-function start(){setTimeout(toon,900)}
-if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",start)}else{start()}
-})();
-</script>
-<!-- /mr-wildpopup-24okt -->
 <script>(function(){var mq=window.matchMedia('(max-width:991px)');function apply(){var m=mq.matches,d=document.documentElement,b=document.body;[d,b].forEach(function(e){e.classList.remove('desktop','mobile');e.classList.add(m?'mobile':'desktop');});document.querySelectorAll('[data-mc]').forEach(function(e){e.className=m?e.getAttribute('data-mc'):e.getAttribute('data-dc');});document.querySelectorAll('[data-ms]').forEach(function(e){var s=m?e.getAttribute('data-ms'):e.getAttribute('data-ds');if(s)e.setAttribute('style',s);else e.removeAttribute('style');});d.classList.remove('dv-pending');}apply();(mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply));})();</script>
 <script defer="" src="/js/site.js"></script></body>
 </html>
