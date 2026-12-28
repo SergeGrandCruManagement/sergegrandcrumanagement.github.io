@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.restaurantauvieuxport.be/sitemap.xml
+Sitemap: https://www.restaurantauvieuxport.be/en/sitemap.xml
+Sitemap: https://www.restaurantauvieuxport.be/fr/sitemap.xml
+Sitemap: https://www.restaurantauvieuxport.be/de/sitemap.xml
