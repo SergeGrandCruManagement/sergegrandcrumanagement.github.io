@@ -1,0 +1,157 @@
+/* Restaurant Marcel - eigen opmaak van de site */
+/* lettertype lokaal: geen verzoeken naar Google Fonts */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+/* Restaurant Marcel - tikdoelen, 3 sep 2026
+   social-iconen en formulierknoppen op minstens 44 px */
+[class*="uci-"][class*="-round"] { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+[class*="uci-"][class*="-round"] > a { width: 44px !important; height: 44px !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; }
+.ModuleForm button, .ModuleForm input[type="submit"] { min-height: 48px !important; }
+
+/* Restaurant Marcel - contactlinks als tikdoel, 3 sep 2026 */
+.row:not(.footerRow) .ModuleParagraph a[href^='mailto:'],
+.row:not(.footerRow) .ModuleParagraph a[href^='tel:'] { display: inline-block !important; padding: 10px 0 !important; line-height: 24px !important; }
+
+@media only screen and (max-width: 810px) {
+  .uc-row .vidoeYoutubeContent,
+  .header-rows .vidoeYoutubeContent,
+  .footer-rows .vidoeYoutubeContent,
+  .uc-row .vidoeVimeoContent,
+  .header-rows .vidoeVimeoContent,
+  .footer-rows .vidoeVimeoContent { display: none !important; }
+  html .backgroundVideoImage.hide-background-image { opacity: 1 !important; }
+}
+
+.uc-content p, .uc-content span, .uc-content li, .uc-content a, .uc-content td, .uc-content th, .uc-content div { font-weight: 200 !important; }
+.header-rows .uc-content p, .header-rows .uc-content span, .header-rows .uc-content a, .header-rows .uc-content li, .header-rows .uc-content div { font-weight: 300 !important; }
+/* Menubalk op 11 sep 2026: van gewicht 100 naar 300 voor leesbaarheid. Daarnaast paste de balk onder ongeveer 1520 px NIET op een lijn (ook niet op het oude gewicht) - op een laptop van 1280 of 1440 sprong hij over twee lijnen. Onderstaande twee banden verkleinen de letter net genoeg en halen de letterspatiering weg, zodat hij op elke gangbare laptopbreedte op een lijn staat. Onder 1160 px is een lijn niet haalbaar bij een leesbare lettergrootte; daar blijft hij zoals hij was. */
+@media (min-width: 1281px) and (max-width: 1520px) {
+  html body .header-rows .uc-content p, html body .header-rows .uc-content a, html body .header-rows .uc-content span { font-size: 17px !important; letter-spacing: 0 !important; }
+}
+@media (min-width: 1161px) and (max-width: 1280px) {
+  html body .header-rows .uc-content p, html body .header-rows .uc-content a, html body .header-rows .uc-content span { font-size: 16px !important; letter-spacing: 0 !important; }
+}
+.ModuleTitle .uc-content, .ModuleTitle .uc-content * { font-weight: 400 !important; }
+
+.header-rows .uc-content a,
+.uc-content p a, .uc-content span a, .uc-content li a { color: #7A6A3A !important; }
+/* 14 sep 2026: de knopstijl btn1 staat site-breed op een gevulde goudachtergrond #DBB445. Donkergoude tekst daarop haalt 2,7:1, te weinig. Donkere tekst haalt ongeveer 6,7:1. */
+html body .btn.btn1, html body .btn.btn1 .btn-text { color: #1F1F1F !important; }
+.footer-rows .uc-content a { color: #AB9A66 !important; }
+.uc-row.staticParallax .uc-content a { color: #FFFFFF !important; }
+
+html body .ModuleTitle h1, html body .ModuleTitle h2 { font-size: calc(1.414*1.414*1.414*1rem) !important; line-height: 1.2 !important; }
+@media (max-width: 1024px){ html body .ModuleTitle h1, html body .ModuleTitle h2 { font-size: calc(1.25*1.25*1.25*1rem) !important; } }
+@media (max-width: 810px){ html body .ModuleTitle h1, html body .ModuleTitle h2 { font-size: calc(1.2*1.2*1.2*1rem) !important; } }
+html body .ModuleParagraph h1, html body .ModuleParagraph h2 { font-size: inherit !important; line-height: inherit !important; font-weight: inherit !important; margin: 0 !important; }
+
+.uc-content .wk-nav{text-align:left;margin:0 0 26px;padding:14px 16px;background:#f4f2ee;border-radius:3px;line-height:2.1}
+.uc-content .wk-nav a{display:inline-block;margin:0 14px 0 0;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.25);color:#7A6A3A}
+.uc-content .wk-noot{text-align:left;margin:2px 0 14px;font-size:13px;color:#6b6b6b}
+.uc-content h3.wk-h2{text-align:left;margin:44px 0 6px;font-size:26px;font-weight:400;border-bottom:1px solid #1f1f1f;padding-bottom:8px;scroll-margin-top:90px}
+.uc-content h3.wk-h3{text-align:left;margin:30px 0 4px;font-size:19px;font-weight:500}
+.uc-content h3.wk-h4{text-align:left;margin:22px 0 2px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b}
+.uc-content p.q1{text-align:left;position:relative;padding-right:92px;margin:13px 0 0;line-height:1.45;color:#1f1f1f}
+.uc-content .q2{color:#6b6b6b;font-weight:300 !important}
+.uc-content .q3{font-weight:600 !important;color:#1f1f1f}
+.uc-content .q4{color:#3a3a3a;font-weight:300 !important}
+.uc-content .q5{color:#6b6b6b;font-size:13px;font-weight:300 !important}
+.uc-content .q6{position:absolute;right:0;top:0;white-space:nowrap;color:#1f1f1f;font-weight:400 !important}
+.uc-content .q7{display:block;margin-top:1px;font-size:13px;line-height:1.5;color:#6b6b6b;font-weight:300 !important}
+@media(max-width:640px){.uc-content h3.wk-h2{font-size:22px;margin-top:34px}.uc-content p.q1{padding-right:74px}.uc-content .wk-nav a{font-size:13px;margin-right:10px}}
+
+/* Telefoon- en mailadressen herkenbaar als aantikbare link - 23 sep 2026 */
+html body a[href^="tel"]:not(#mc-belknop),
+html body a[href^="mailto"]{text-decoration:underline !important;text-decoration-thickness:1px;text-underline-offset:3px;}
+html body a[href^="tel"]:not(#mc-belknop){white-space:nowrap;}
+html body a[href^="mailto"]{overflow-wrap:anywhere;word-break:normal;}
+html body a[href^="tel"]:not(#mc-belknop)::before,
+html body a[href^="mailto"]::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.32em;vertical-align:-.04em;background-color:currentColor;}
+html body a[href^="tel"]:not(#mc-belknop)::before{-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z'/%3E%3C/svg%3E") no-repeat center / contain;mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z'/%3E%3C/svg%3E") no-repeat center / contain;}
+html body a[href^="mailto"]::before{-webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm1.4 2L12 12.3 19.6 7H4.4zM20 17V8.6l-7.4 5.2c-.4.3-.9.3-1.2 0L4 8.6V17h16z'/%3E%3C/svg%3E") no-repeat center / contain;mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm1.4 2L12 12.3 19.6 7H4.4zM20 17V8.6l-7.4 5.2c-.4.3-.9.3-1.2 0L4 8.6V17h16z'/%3E%3C/svg%3E") no-repeat center / contain;}
+/* Vaste belknop op mobiel - linksonder, want rechts zit de Zenchef-tab */
+html body a#mc-belknop{position:fixed;left:16px;bottom:76px;width:52px;height:52px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#141414;color:#AB9A66;border:1px solid rgba(171,154,102,.55);box-shadow:0 2px 12px rgba(0,0,0,.45);z-index:999998;text-decoration:none !important;}
+html body a#mc-belknop::before{content:none !important;}
+html body a#mc-belknop svg{width:26px;height:26px;display:block;}
+@media (max-width:810px){html body a#mc-belknop{display:flex;}}
+@media print{html body a#mc-belknop{display:none !important;}}
+body:has(.off-canvas-container.opened) a#mc-belknop,
+body:has(.off-canvas-container.open) a#mc-belknop,
+body:has(.off-canvas-container.active) a#mc-belknop{display:none !important;}
+/* mailadres: icoon vast aan het begin, ook als het adres afbreekt */
+html body a[href^="mailto"]{display:inline-block;position:relative;text-indent:1.15em;max-width:100%;}
+html body a[href^="mailto"]::before{position:absolute;left:0;top:.28em;margin:0;text-indent:0;}
+
+/* Typografische schaal - 24 sep 2026. Koppen met een eigen maat (zaalpagina's, partnerpagina) en alles met een klasse (wijnkaart) blijven ongemoeid. */
+html body .uc-content h1:not([class]):not([style*="font-size"]),
+html body .uc-content h1:not([class]):not([style*="font-size"]) *:not([class]){font-size:44px !important;line-height:1.15 !important;}
+html body .uc-content h2:not([class]):not([style*="font-size"]),
+html body .uc-content h2:not([class]):not([style*="font-size"]) *:not([class]){font-size:30px !important;line-height:1.25 !important;}
+html body .uc-content h3:not([class]):not([style*="font-size"]),
+html body .uc-content h3:not([class]):not([style*="font-size"]) *:not([class]){font-size:22px !important;line-height:1.3 !important;}
+@media (max-width:1024px){html body .uc-content h1:not([class]):not([style*="font-size"]),html body .uc-content h1:not([class]):not([style*="font-size"]) *:not([class]){font-size:34px !important;}html body .uc-content h2:not([class]):not([style*="font-size"]),html body .uc-content h2:not([class]):not([style*="font-size"]) *:not([class]){font-size:26px !important;}html body .uc-content h3:not([class]):not([style*="font-size"]),html body .uc-content h3:not([class]):not([style*="font-size"]) *:not([class]){font-size:20px !important;}}
+@media (max-width:810px){html body .uc-content h1:not([class]):not([style*="font-size"]),html body .uc-content h1:not([class]):not([style*="font-size"]) *:not([class]){font-size:30px !important;}html body .uc-content h2:not([class]):not([style*="font-size"]),html body .uc-content h2:not([class]):not([style*="font-size"]) *:not([class]){font-size:24px !important;}html body .uc-content h3:not([class]):not([style*="font-size"]),html body .uc-content h3:not([class]):not([style*="font-size"]) *:not([class]){font-size:19px !important;}}
+/* lopende tekst: gewicht 200 leest te dun */
+html body .uc-content p:not([class]),
+html body .uc-content li:not([class]),
+html body .uc-content p:not([class]) span:not([class]):not([style*="font-weight"]),
+html body .uc-content p:not([class]) a:not([class]){font-weight:300 !important;}
+/* alinea's zonder eigen maat stonden op de standaard van 14 px */
+html body .uc-content p:not([class]):not([style*="font-size"]){font-size:18px !important;line-height:1.6 !important;}
+/* twee uitschieters terug in de rij */
+html body .uc-content p span[style*="font-size: 30px"],
+html body .uc-content p span[style*="font-size: 24px"]{font-size:22px !important;line-height:1.55 !important;}
+
+/* Menukaart op smal scherm: meerdere maten onder de gerechtnaam, rechts uitgelijnd - 24 sep 2026 */
+@media (max-width: 620px){
+html body .uc-content p[style*="row-gap"] > span:first-child{flex: 0 0 100% !important; min-width: 100% !important;}
+}
+
+/* Hoofdmenu: met zeven items past het enkel met iets strakkere letterafstand - 24 sep 2026 */
+html body .headerRow .uc-content p,
+html body .headerRow .uc-content p a{letter-spacing: 0.5px !important;}
+
+/* Knoppen in de merkkleur in plaats van het helderdere geel - 24 sep 2026 */
+html body .btn.btn1{background-color: #AB9A66 !important; border-color: #AB9A66 !important;}
+html body .btn.btn1:hover{background-color: #BCAD82 !important; border-color: #BCAD82 !important;}
+
+/* De ingesloten Google-kaart stond vast op 600 px en duwde de hele site horizontaal open - 24 sep 2026 */
+html body .module iframe[src*="google.com/maps"]{width: 100% !important; max-width: 100% !important; height: 300px !important; display: block; border: 0;}
+/* Weektabel partnerpagina op smal scherm - 24 sep 2026 - weektabel-smal */
+@media (max-width: 620px){
+html body .uc-content table{font-size:14px !important;width:100% !important;}
+html body .uc-content table th,
+html body .uc-content table td{padding:4px 4px !important;white-space:nowrap !important;}
+}
+
+/* signatuur-titel-gsm */@media (max-width: 810px){html body h1[style*="margin-bottom: 175px"]{font-size:30px !important;line-height:1.15 !important;margin-bottom:70px !important}html body h1[style*="margin-bottom: 175px"] span{font-size:30px !important}}
+
+/* ---- aanvullingen voor de statische site ---- */
+html.dv-pending body{visibility:hidden}
+@media (max-width:991px){.dv-d{display:none!important}}
+@media (min-width:992px){.dv-m{display:none!important}}
+/* taalkiezer open via tik */
+.ModuleLanguageSwitcher .languages.open ul{display:block;opacity:1;visibility:visible;pointer-events:auto}
+/* kaart pas na een klik: tot dan geen verbinding met Google */
+.mc-kaart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:300px;padding:0 20px;border:1px solid rgba(171,154,102,.5);text-align:center}
+.mc-kaart button{font:400 16px/1.3 Inter,sans-serif;letter-spacing:.5px;background:#AB9A66;color:#1f1f1f;border:0;padding:13px 24px;min-height:48px;cursor:pointer}
+.mc-kaart button:hover{background:#BCAD82}
+.mc-kaart small{color:#ecf0f1;font-size:14px;line-height:1.5}
+/* foto vergroten */
+.mr-lightbox{position:fixed;inset:0;z-index:2147483100;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center}
+.mr-lightbox img{max-width:92vw;max-height:88vh;object-fit:contain}
+.mr-lightbox button{position:absolute;background:none;border:0;color:#fff;font:300 44px/1 Inter,sans-serif;cursor:pointer;padding:12px 18px;opacity:.85}
+.mr-lightbox button:hover{opacity:1}
+.mr-lb-close{top:8px;right:8px}.mr-lb-prev{left:4px;top:50%;transform:translateY(-50%)}.mr-lb-next{right:4px;top:50%;transform:translateY(-50%)}
+/* knop 'Menukaart Restaurant' werd op computer afgesneden */
+@media (min-width:992px){#m1610{padding-left:10px !important;padding-right:10px !important}}
+/* ankers niet onder de vaste kopbalk; video beeldvullend */
+html{scroll-padding-top:120px}
+.vidoeYoutubeContent iframe.screen{position:absolute;top:50%;left:50%;width:max(100%,178vh);height:max(100%,56.25vw);transform:translate(-50%,-50%)}
+#cc-bar p{color:#f2f0eb !important;font-weight:300 !important}
+/* formulier: veld niet goed ingevuld */
+.form-melding:empty{display:none}
+form .mr-invalid{outline:2px solid #b3261e !important;outline-offset:2px}
