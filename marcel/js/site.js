@@ -209,7 +209,7 @@
   /* 8. contactformulier
      FORMULIER_URL = het adres van Formspree (https://formspree.io/f/...).
      Leeg: de knop opent een e-mail in het mailprogramma van de bezoeker. */
-  var FORMULIER_URL = '';
+  var FORMULIER_URL = 'https://formspree.io/f/xeaknezy';
   var FORMULIER_MAIL = 'info@restaurantmarcel.be';
   var FT = {
     nl: { subj: 'Bericht via de website', bezig: 'Bezig met verzenden…', ok: 'Bedankt, uw bericht is verzonden. Wij antwoorden zo snel mogelijk.', fout: 'Uw bericht kon niet worden verzonden. Mail ons rechtstreeks op ', velden: 'Controleer de aangeduide velden. Naam, e-mail en bericht zijn verplicht.', mail: 'Uw mailprogramma opent met uw bericht. Gebeurt er niets? Mail ons dan rechtstreeks op ' },
