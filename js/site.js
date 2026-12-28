@@ -186,27 +186,72 @@
     });
   });
 
-  /* 8. contactformulier: opent een e-mail aan het restaurant met de ingevulde gegevens */
+  /* 8. contactformulier
+     FORMULIER_URL = het adres van Formspree (https://formspree.io/f/...).
+     Leeg: de knop opent een e-mail in het mailprogramma van de bezoeker. */
+  var FORMULIER_URL = '';
+  var FORMULIER_MAIL = 'info@restaurantmaritime.be';
+  var FT = {
+    nl: { subj: 'Bericht via de website', bezig: 'Bezig met verzenden…', ok: 'Bedankt, uw bericht is verzonden. Wij antwoorden zo snel mogelijk.', fout: 'Uw bericht kon niet worden verzonden. Mail ons rechtstreeks op ', velden: 'Vul alle velden in, met een geldig e-mailadres.', mail: 'Uw mailprogramma opent met uw bericht. Gebeurt er niets? Mail ons dan rechtstreeks op ' },
+    en: { subj: 'Message via the website', bezig: 'Sending…', ok: 'Thank you, your message has been sent. We will reply as soon as possible.', fout: 'Your message could not be sent. Please e-mail us directly at ', velden: 'Please fill in all fields, with a valid e-mail address.', mail: 'Your mail program opens with your message. Nothing happening? Please e-mail us directly at ' },
+    fr: { subj: 'Message via le site web', bezig: 'Envoi en cours…', ok: 'Merci, votre message a été envoyé. Nous vous répondrons dès que possible.', fout: 'Votre message n’a pas pu être envoyé. Écrivez-nous directement à ', velden: 'Veuillez remplir tous les champs, avec une adresse e-mail valide.', mail: 'Votre logiciel de messagerie s’ouvre avec votre message. Rien ne se passe ? Écrivez-nous directement à ' },
+    de: { subj: 'Nachricht über die Website', bezig: 'Wird gesendet…', ok: 'Vielen Dank, Ihre Nachricht wurde gesendet. Wir antworten so schnell wie möglich.', fout: 'Ihre Nachricht konnte nicht gesendet werden. Schreiben Sie uns direkt an ', velden: 'Bitte füllen Sie alle Felder aus, mit einer gültigen E-Mail-Adresse.', mail: 'Ihr E-Mail-Programm öffnet sich mit Ihrer Nachricht. Passiert nichts? Schreiben Sie uns direkt an ' }
+  };
   $all('form[id^="form-module-"]').forEach(function (f) {
-    var btn = f.querySelector('.moduleForm-submit');
+    var T = FT[(d.documentElement.lang || 'nl').slice(0, 2)] || FT.nl;
+    var btn = f.querySelector('.moduleForm-submit'), bezig = false;
+    var msg = d.createElement('p');
+    msg.className = 'form-melding';
+    msg.setAttribute('role', 'status');
+    msg.style.cssText = 'margin:14px 0 0;color:#fff;font-size:16px;line-height:1.5;text-align:left';
+    f.appendChild(msg);
+    var val = d.createElement('input');   /* lokveld tegen spamrobots */
+    val.type = 'text'; val.name = '_gotcha'; val.tabIndex = -1; val.autocomplete = 'off';
+    val.setAttribute('aria-hidden', 'true'); val.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+    f.appendChild(val);
+    function toon(tekst, metMail) {
+      msg.textContent = tekst;
+      if (metMail) {
+        var a = d.createElement('a');
+        a.href = 'mailto:' + FORMULIER_MAIL; a.textContent = FORMULIER_MAIL;
+        a.style.cssText = 'color:#fff;text-decoration:underline';
+        msg.appendChild(a); msg.appendChild(d.createTextNode('.'));
+      }
+      if (msg.scrollIntoView) msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
     function send(e) {
       e.preventDefault();
-      var ok = true, parts = [], naam = '';
-      $all('input, textarea', f).forEach(function (el) {
-        if (el.type === 'hidden') return;
-        var v = (el.value || '').trim();
-        var req = el.classList.contains('val-required');
-        var bad = (req && !v) || (el.classList.contains('val-email') && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
+      if (bezig) return;
+      var ok = true, parts = [], naam = '', data = new FormData();
+      var velden = $all('input, textarea', f).filter(function (el) { return el.type !== 'hidden' && el !== val; });
+      velden.forEach(function (el) {
+        var v = (el.value || '').trim(), isMail = el.classList.contains('val-email');
+        var bad = (el.classList.contains('val-required') && !v) || (isMail && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
         el.classList.toggle('mr-invalid', bad);
         if (bad) ok = false;
         if (/naam|name|nom/i.test(el.name)) naam = v;
-        parts.push(el.name + ': ' + v);
+        var label = (el.placeholder || el.name).replace(/\s*\(.*\)/, '');
+        parts.push(label + ': ' + v);
+        data.append(isMail ? 'email' : label, v);
       });
-      if (!ok) return;
-      var to = f.getAttribute('data-mailto') || 'info@restaurantmaritime.be';
-      var subj = (d.documentElement.lang || '').indexOf('nl') === 0 ? 'Bericht via de website' : 'Message via website';
-      if (naam) subj += ' - ' + naam;
-      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(parts.join('\n\n'));
+      if (!ok) { toon(T.velden); return; }
+      var subj = T.subj + (naam ? ' - ' + naam : '');
+      if (!FORMULIER_URL) {
+        location.href = 'mailto:' + FORMULIER_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(parts.join('\n\n'));
+        toon(T.mail, true);
+        return;
+      }
+      data.append('_subject', subj);
+      data.append('_gotcha', val.value);
+      bezig = true; toon(T.bezig);
+      fetch(FORMULIER_URL, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          velden.forEach(function (el) { el.value = ''; });
+          toon(T.ok);
+        })
+        .catch(function () { toon(T.fout, true); })
+        .then(function () { bezig = false; });
     }
     if (btn) btn.addEventListener('click', send);
     f.addEventListener('submit', send);
