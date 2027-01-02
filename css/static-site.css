@@ -32,3 +32,5 @@ form .mr-invalid{outline:2px solid #DBB445 !important;outline-offset:1px}
 
 /* juridische pagina's: lucht tussen kopbalk en titel */
 .mr-onder-kop h1{padding-top:24px}
+.mr-titel{font-family:Inter;font-size:var(--heading-ratio-pow5);line-height:1.1;letter-spacing:.8px;margin:0;word-break:break-word}
+@media (min-width:992px){main .zeemenu{padding-top:calc(4.9vw + 52px)}}

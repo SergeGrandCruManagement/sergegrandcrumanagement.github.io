@@ -3,7 +3,7 @@
 <head>
 <meta content="QccSbnI9_LQXKT3Wlx1uxU0cfann_vV26uuGeBcEgFU" name="google-site-verification"/>
 <!-- 24 sep 2026 - herofoto met voorrang laden. Enkel op de homepagina. Geen vaste URL: het script zet loading=eager en fetchpriority=high op de herofoto zodra die in de pagina verschijnt, dus het blijft werken als de foto ooit vervangen wordt. -->
-<script>(function(){var p=location.pathname.replace(/\/$/,"");if(p!==""&&p!=="/en")return;var klaar=false;var mo=new MutationObserver(function(){if(klaar)return;var img=document.querySelector(".uc-row.first .bg-image img");if(img){klaar=true;img.setAttribute("loading","eager");img.setAttribute("fetchpriority","high");mo.disconnect();}});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){try{mo.disconnect();}catch(e){}},10000);})();</script>
+<script>(function(){var p=location.pathname.replace(/\/$/,"");if(p!==""&&p!=="/en/")return;var klaar=false;var mo=new MutationObserver(function(){if(klaar)return;var img=document.querySelector(".uc-row.first .bg-image img");if(img){klaar=true;img.setAttribute("loading","eager");img.setAttribute("fetchpriority","high");mo.disconnect();}});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){try{mo.disconnect();}catch(e){}},10000);})();</script>
 <!-- 7 okt 2026 - Franse vlag in de taalkiezer. Ucraft toont bij de taal French (Belgium) de Belgische vlag; deze regel vervangt enkel dat vlaggetje door de Franse driekleur. De taalinstelling zelf blijft fr-be, want die bepaalt aan welke inhoud de Franse pagina s hangen. -->
 <style>
 .flag img[src*="flags64/fr-be.svg"]{content:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23ED2939'/%3E%3Crect width='2' height='2' fill='%23FFFFFF'/%3E%3Crect width='1' height='2' fill='%23002395'/%3E%3C/svg%3E");}
@@ -11,9 +11,9 @@
 <title>Vis, mosselen en zeevruchten in Antwerpen - Restaurant Maritime</title>
 <link href="https://www.restaurantmaritime.be" hreflang="x-default" rel="alternate"/>
 <link href="https://www.restaurantmaritime.be" hreflang="nl-be" rel="alternate"/>
-<link href="https://www.restaurantmaritime.be/en" hreflang="en-gb" rel="alternate"/>
-<link href="https://www.restaurantmaritime.be/fr" hreflang="fr-be" rel="alternate"/>
-<link href="https://www.restaurantmaritime.be/de" hreflang="de-de" rel="alternate"/>
+<link href="https://www.restaurantmaritime.be/en/" hreflang="en-gb" rel="alternate"/>
+<link href="https://www.restaurantmaritime.be/fr/" hreflang="fr-be" rel="alternate"/>
+<link href="https://www.restaurantmaritime.be/de/" hreflang="de-de" rel="alternate"/>
 <meta content="Vis, mosselen en zeevruchten in Antwerpen - Restaurant Maritime" itemprop="name"/>
 <meta content="Vis, mosselen en zeevruchten in Antwerpen - Restaurant Maritime" name="twitter:title"/>
 <meta content="summary" name="twitter:card"/>
@@ -49,6 +49,8 @@
 <meta content="index, follow" name="robots"/>
 <link href="/img/favicon.png" rel="icon" type="image/png"/>
 
+<link as="image" fetchpriority="high" href="/img/r141-maritime-hero-1600-17902923020514.webp" media="(min-width:992px)" rel="preload" type="image/webp"/>
+<link as="image" fetchpriority="high" href="/img/r506-mar-mob506-1150-17889952165673.webp" media="(max-width:991px)" rel="preload" type="image/webp"/>
 <link as="style" href="/css/base.css" rel="preload" type="text/css"/>
 <link href="/css/base.css" rel="stylesheet" type="text/css"/>
 <link as="style" href="/css/theme.css" rel="preload" type="text/css"/>
@@ -352,7 +354,7 @@
 <div class="animated-item uc-masonry-item-block uc-masonry-item-not-loaded" data-tags="[]" style=" width: 50%;">
 <div class="uc-masonry-item">
 <div class="gallery-image" data-preview="0">
-<img alt="1582-gm13-wit-17038523811156.png" class="image single-item" data-index="1" data-module-id="1582" loading="lazy" src="/img/1582-gm13-wit-17038523811156.webp" style=" "/>
+<img alt="Gault&amp;Millau" class="image single-item" data-index="1" data-module-id="1582" loading="lazy" src="/img/1582-gm13-wit-17038523811156.webp" style=" "/>
 </div>
 <div class="">
 </div>
@@ -362,7 +364,7 @@
 <div class="uc-masonry-item">
 <div class="gallery-image" data-preview="0">
 <a href="/fine-dining" tabindex="0">
-<img alt="1582-fine-dining-white-17038523906576.png" class="image single-item" data-index="2" data-module-id="1582" loading="lazy" src="/img/1582-fine-dining-white-17038523906576.webp" style=" "/>
+<img alt="Fine Dining in Antwerp" class="image single-item" data-index="2" data-module-id="1582" loading="lazy" src="/img/1582-fine-dining-white-17038523906576.webp" style=" "/>
 <span class="outline"></span>
 </a>
 </div>
@@ -495,7 +497,7 @@
 <div class="languages open-on-hover subMenu__item" id="lang-switcher-1649">
 <div aria-label="language switcher" class="main-language" role="button" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/nl-be.svg"/>
+<img alt="Nederlands" class="cover-image" loading="lazy" src="/img/flags/nl-be.svg"/>
 </span>
 <span class="uci-dropdown-arrow-down lng-ic-down" role="none">
 <svg fill="currentColor" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
@@ -505,25 +507,25 @@
 </div>
 <ul class="native-scroll-box subMenu__hide">
 <li>
-<a aria-label="Language: English" class="uppercase" href="/en" tabindex="0">
+<a aria-label="Language: English" class="uppercase" href="/en/" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/en-gb.svg"/>
+<img alt="English" class="cover-image" loading="lazy" src="/img/flags/en-gb.svg"/>
 </span>
 <span class="outline"></span>
 </a>
 </li>
 <li>
-<a aria-label="Language: French" class="uppercase" href="/fr" tabindex="0">
+<a aria-label="Language: French" class="uppercase" href="/fr/" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/fr-be.svg"/>
+<img alt="Français" class="cover-image" loading="lazy" src="/img/flags/fr-be.svg"/>
 </span>
 <span class="outline"></span>
 </a>
 </li>
 <li>
-<a aria-label="Language: German" class="uppercase" href="/de" tabindex="0">
+<a aria-label="Language: German" class="uppercase" href="/de/" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/de-de.svg"/>
+<img alt="Deutsch" class="cover-image" loading="lazy" src="/img/flags/de-de.svg"/>
 </span>
 <span class="outline"></span>
 </a>
@@ -1121,7 +1123,7 @@
 <div class="languages open-on-hover subMenu__item" id="lang-switcher-1650">
 <div aria-label="language switcher" class="main-language" role="button" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/nl-be.svg"/>
+<img alt="Nederlands" class="cover-image" loading="lazy" src="/img/flags/nl-be.svg"/>
 </span>
 <span class="uci-dropdown-arrow-down lng-ic-down" role="none">
 <svg fill="currentColor" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
@@ -1131,25 +1133,25 @@
 </div>
 <ul class="native-scroll-box subMenu__hide">
 <li>
-<a aria-label="Language: English" class="uppercase" href="/en" tabindex="0">
+<a aria-label="Language: English" class="uppercase" href="/en/" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/en-gb.svg"/>
+<img alt="English" class="cover-image" loading="lazy" src="/img/flags/en-gb.svg"/>
 </span>
 <span class="outline"></span>
 </a>
 </li>
 <li>
-<a aria-label="Language: French" class="uppercase" href="/fr" tabindex="0">
+<a aria-label="Language: French" class="uppercase" href="/fr/" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/fr-be.svg"/>
+<img alt="Français" class="cover-image" loading="lazy" src="/img/flags/fr-be.svg"/>
 </span>
 <span class="outline"></span>
 </a>
 </li>
 <li>
-<a aria-label="Language: German" class="uppercase" href="/de" tabindex="0">
+<a aria-label="Language: German" class="uppercase" href="/de/" tabindex="0">
 <span class="flag">
-<img class="cover-image" loading="lazy" src="/img/flags/de-de.svg"/>
+<img alt="Deutsch" class="cover-image" loading="lazy" src="/img/flags/de-de.svg"/>
 </span>
 <span class="outline"></span>
 </a>
@@ -1176,7 +1178,7 @@
 <div aria-label="module container" class="module-container only-mobile align-left ModuleTitle first" id="m605" role="contentinfo" style=" padding: 0px 60px 0px 60px  ; padding-bottom:0.85324232081911vh ; ">
 <div class="module ModuleTitle" datamodule-id="605" style="display:block;max-width:911px;">
 <div class="uc-content">
-<h1><span style="color: #ffffff; font-family: 'AmasisMTW1G-Bold Custom';">Restaurant Maritime</span></h1>
+<div aria-level="1" class="mr-titel" role="heading"><span style="color: #ffffff; font-family: 'AmasisMTW1G-Bold Custom';">Restaurant Maritime</span></div>
 </div> </div>
 </div>
 <div aria-label="module container" class="module-container only-mobile align-left ModuleParagraph" id="m382" role="contentinfo" style=" padding: 0px 60px 0px 60px  ; padding-bottom:27.906976744186vh ; ">
@@ -1189,7 +1191,7 @@
 <div aria-label="module container" class="module-container only-mobile align-center ModuleIcon last" id="m665" role="contentinfo" style=" padding: 0px 60px 0px 60px  ">
 <div class="module ModuleIcon uc-animation fadeInDown" data-effect="fadeInDown" datamodule-id="665">
 <div class="icon" style="width:40px;height:40px; color:rgb(255, 255, 255); fill:rgb(255, 255, 255);">
-<a data-link="31" data-linktype="3" href="javascript:void(0)" tabindex="0" target="_self">
+<a aria-label="Naar de inhoud" data-link="31" data-linktype="3" href="#r448" tabindex="0" target="_self">
 <svg version="1.1" viewbox="0 0 100 53.44189453125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1)"><polygon fill="#000000" points="100,26.814 96.455,23.279 50,69.623 3.545,23.279 0,26.814 50,76.721 " transform="translate(0,-23.27899932861328)"></polygon></g></svg>
 </a>
 </div>
@@ -1200,11 +1202,11 @@
 </div>
 </div>
 <div class="bg-image">
-<img alt="r141-maritime-hero-1600-17902923020514.jpg" class="cover-image bg-image-view" loading="lazy" src="/img/r141-maritime-hero-1600-17902923020514.webp" style="
+<picture><source media="(min-width:992px)" srcset="/img/r141-maritime-hero-1600-17902923020514.webp" type="image/webp"/><img alt="De zaal van Restaurant Maritime met gedekte tafels" class="cover-image bg-image-view" fetchpriority="high" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="
                                 filter: blur(3.5px);-webkit-filter: blur(3.5px);
                                     opacity: 0.8;
                                     object-position: 6.504% 4.879%;
-                                    "/>
+                                    "/></picture>
 </div>
 </div><div class="uc-row vertical backgroundCover dv-m" data-effect="staticParallax" data-id="506" style="   margin-bottom:0vh;   background:rgb(0, 0, 0); ">
 <div class="row-container container" id="r506">
@@ -1228,7 +1230,7 @@
 <div aria-label="module container" class="module-container only-mobile align-center ModuleIcon" id="m1504" role="contentinfo" style=" padding: 0px 60px 0px 60px  ">
 <div class="module ModuleIcon" datamodule-id="1504">
 <div class="icon" style="width:40px;height:40px; color:rgb(255, 255, 255); fill:rgb(255, 255, 255);">
-<a data-link="10" data-linktype="3" href="javascript:void(0)" tabindex="0" target="_self">
+<a aria-label="Naar de inhoud" data-link="10" data-linktype="3" href="#r448" tabindex="0" target="_self">
 <svg version="1.1" viewbox="0 0 100 53.44189453125" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="scale(1)"><polygon fill="#000000" points="100,26.814 96.455,23.279 50,69.623 3.545,23.279 0,26.814 50,76.721 " transform="translate(0,-23.27899932861328)"></polygon></g></svg>
 </a>
 </div>
@@ -1239,11 +1241,11 @@
 </div>
 </div>
 <div class="bg-image">
-<img alt="r506-mar-mob506-1150-17889952165673.jpg" class="cover-image bg-image-view" loading="lazy" src="/img/r506-mar-mob506-1150-17889952165673.webp" style="
+<picture><source media="(max-width:991px)" srcset="/img/r506-mar-mob506-1150-17889952165673.webp" type="image/webp"/><img alt="Pan mosselen met frietjes en mayonaise" class="cover-image bg-image-view" fetchpriority="high" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="
                                 filter: blur(2px);-webkit-filter: blur(2px);
                                     opacity: 0.55;
                                     object-position: 18.025% 54.098%;
-                                    "/>
+                                    "/></picture>
 </div>
 </div>
 </div>
@@ -1391,7 +1393,7 @@
 <div class="animated-item uc-masonry-item-block uc-masonry-item-not-loaded" data-tags="[]" style=" width: 33.333333333333%;">
 <div class="uc-masonry-item">
 <div class="gallery-image" data-preview="0">
-<img alt="1583-gm13-17038503458691.png" class="image single-item" data-index="1" data-module-id="1583" loading="lazy" src="/img/1583-gm13-17038503458691.webp" style=" "/>
+<img alt="Gault&amp;Millau" class="image single-item" data-index="1" data-module-id="1583" loading="lazy" src="/img/1583-gm13-17038503458691.webp" style=" "/>
 </div>
 <div class="">
 </div>
@@ -1401,7 +1403,7 @@
 <div class="uc-masonry-item">
 <div class="gallery-image" data-preview="0">
 <a href="/fine-dining" tabindex="0">
-<img alt="1583-fine-dining-logo-1703850460776.png" class="image single-item" data-index="2" data-module-id="1583" loading="lazy" src="/img/1583-fine-dining-logo-1703850460776.webp" style=" "/>
+<img alt="Fine Dining in Antwerp" class="image single-item" data-index="2" data-module-id="1583" loading="lazy" src="/img/1583-fine-dining-logo-1703850460776.webp" style=" "/>
 <span class="outline"></span>
 </a>
 </div>
